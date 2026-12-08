@@ -97,6 +97,7 @@ python -m pytest
 ## How Relate is used
 
 - **Embedded graph database**: `relate-db` in Python, `@relate/relate-wasm` in the browser. No server process.
+- **Relate mode: in memory.** The graph is rebuilt at startup (from `web/data/graph.json` in the browser, from `data/ipl_json.zip` in Python), so there is no persistent store to commit. **Why:** loading takes a second or two and queries are instant, which keeps the app a zero-install static page with nothing to persist or sync.
 - **Graph model**: `Player`, `Team`, `Venue` nodes. `FACED {balls, runs, dismissals}` (batter to bowler), `PARTNERED {balls, runs}`, `PLAYED_FOR {matches}`, `PLAYED_AT {balls, runs, wickets}`.
 - **Cypher**: `UNWIND` with parameters for bulk loading, `MERGE`/`CREATE`, multi-hop path patterns for the whisper query, aggregation, list comprehensions, `shortestPath`.
 - **Same queries in two runtimes**: native Python and WebAssembly.
