@@ -1,0 +1,16 @@
+[
+  {"id": "intro", "tag": "WICKET WHISPERER", "voice": "Wicket Whisperer. Who can get this batter out? A graph can answer, even when they have never met.", "caption": "Who can get this batter out? A graph can answer, even when they have never met."},
+  {"id": "relate", "tag": "BUILT ON RELATE", "voice": "It runs on Relate, an embedded graph database, inside the browser. Eight hundred players, thirty-one thousand matchups.", "caption": "Relate, an embedded graph database, runs in the browser: 809 players, 31,370 matchups."},
+  {"id": "plan", "tag": "MATCH PLAN", "voice": "Match Plan: Royal Challengers batting against Mumbai Indians bowling, using real squads.", "caption": "Royal Challengers batting vs Mumbai Indians bowling, using real squads."},
+  {"id": "rotate", "tag": "MATCH PLAN", "voice": "Each bar is a batter against a bowler. Taller means more dangerous.", "caption": "Each bar is a batter against a bowler. Taller means more dangerous."},
+  {"id": "solid", "tag": "REAL HISTORY", "voice": "A solid bar is real history. Kohli against Bumrah: five dismissals in one hundred and ten balls.", "caption": "Solid bar: Kohli vs Bumrah, 5 dismissals in 110 balls."},
+  {"id": "ghost", "tag": "INFERRED BY THE GRAPH", "voice": "A ghost bar means they barely met, so Relate infers it from about ninety similar batters.", "caption": "Ghost bar: they barely met, so Relate infers it from about 90 similar batters."},
+  {"id": "table", "tag": "THE NUMBERS", "voice": "The table shows the exact numbers.", "caption": "Exact numbers below. Dashed cells are inferred by the graph."},
+  {"id": "gameplan", "tag": "GAME PLAN", "voice": "Then a game plan for the bowling captain or a fantasy picker, with the evidence.", "caption": "A game plan for the bowling captain or a fantasy picker, with evidence."},
+  {"id": "whisper", "tag": "BATTER WHISPER", "voice": "Batter Whisper. Who gets Virat Kohli out? The graph walks from Kohli, through similar batters, to new bowlers.", "caption": "Who gets Virat Kohli out? Through similar batters, to new bowlers."},
+  {"id": "legend", "tag": "BATTER WHISPER", "voice": "Cyan is the batter, gold are similar batters, red balls are bowlers. Click one to follow the path.", "caption": "Cyan: the batter. Gold: similar batters. Red balls: bowlers. Click to follow a path."},
+  {"id": "evidence", "tag": "EVIDENCE, NOT A BLACK BOX", "voice": "The evidence is shown, not hidden.", "caption": "The evidence is shown: who the similar batters are, and how they fared."},
+  {"id": "rohit", "tag": "ANY BATTER", "voice": "Any batter works. Here is Rohit Sharma, answered in milliseconds, in the browser.", "caption": "Any batter: Rohit Sharma, answered in milliseconds."},
+  {"id": "cypher", "tag": "CYPHER ON SHOW", "voice": "Every answer is a Cypher query, shown on the page. The same queries power a Python CLI and an M C P server.", "caption": "Every answer is a Cypher query. The same queries power a Python CLI and an MCP server."},
+  {"id": "outro", "tag": "WICKET WHISPERER", "voice": "Built with Relate, three J S and Cricsheet data. Statistical hints, not predictions.", "caption": "Built with Relate, three.js and Cricsheet data. Statistical hints, not predictions."}
+]

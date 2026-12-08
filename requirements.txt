@@ -1,0 +1,3 @@
+relate-db>=1.5
+pytest
+mcp>=2

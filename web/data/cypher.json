@@ -1,0 +1,19 @@
+{
+  "player": "UNWIND $rows AS r CREATE (:Player {id: r.id, name: r.name})",
+  "faced": "UNWIND $rows AS r MATCH (a:Player {id: r.a}), (b:Player {id: r.b}) CREATE (a)-[:FACED {balls: r.balls, runs: r.runs, dismissals: r.out}]->(b)",
+  "whisper": "MATCH (t:Player {name: $a})-[ft:FACED]->(y:Player)<-[fs:FACED]-(s:Player) WHERE ft.dismissals > 0 AND fs.dismissals > 0 AND s <> t WITH t, s, count(DISTINCT y) AS shared WHERE shared >= $m MATCH (s)-[fx:FACED]->(x:Player) WHERE fx.balls >= $mb AND x.name <> t.name RETURN x.name AS bowler, s.name AS similar, shared, fx.balls AS balls, fx.runs AS runs, fx.dismissals AS out",
+  "similar": "MATCH (t:Player {name: $a})-[ft:FACED]->(y:Player)<-[fs:FACED]-(s:Player) WHERE ft.dismissals > 0 AND fs.dismissals > 0 AND s <> t WITH s, count(DISTINCT y) AS shared WHERE shared >= $m RETURN s.name AS name, shared ORDER BY shared DESC, name LIMIT $n",
+  "threats": "MATCH (:Player {name: $a})-[f:FACED]->(b:Player) WHERE f.balls >= $m AND f.dismissals > 0 RETURN b.name AS bowler, f.balls AS balls, f.runs AS runs, f.dismissals AS out ORDER BY toFloat(f.dismissals) / f.balls DESC, f.dismissals DESC LIMIT $n",
+  "league": "MATCH ()-[f:FACED]->() RETURN sum(f.dismissals) AS o, sum(f.balls) AS b",
+  "matchup": "MATCH (:Player {name: $a})-[f:FACED]->(:Player {name: $b}) RETURN f.balls AS balls, f.runs AS runs, f.dismissals AS out",
+  "defaults": {
+    "min_shared": 2,
+    "min_balls": 12,
+    "min_similar": 8,
+    "prior_balls": 150,
+    "top": 5,
+    "evidence": 3,
+    "direct_min": 30,
+    "plan_bowlers": 6
+  }
+}

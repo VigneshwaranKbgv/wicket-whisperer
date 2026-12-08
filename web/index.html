@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wicket Whisperer: who gets him out?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>Wicket <span>Whisperer</span></h1>
+      <p class="tag">A cricket matchup graph that finds who can get a batter out, <em>even when they have never faced each other</em>.</p>
+      <p class="powered">Runs entirely in your browser on <a href="https://relatedb.ai" target="_blank" rel="noopener">Relate</a> (WebAssembly). No server, no sign-up.</p>
+      <ul class="stats" id="stats"><li>Loading Relate…</li></ul>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="plan" role="tab">Match plan</button>
+      <button class="tab" data-tab="whisper" role="tab">Batter whisper</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-plan" class="pane">
+      <div class="panel controls">
+        <label>Their batters <select id="batTeam" disabled></select></label>
+        <label>Your bowlers <select id="bowlTeam" disabled></select></label>
+        <button id="planGo" disabled>Build plan</button>
+        <p class="status" id="planStatus"></p>
+      </div>
+      <div id="planOut" hidden>
+        <h2 id="planTitle"></h2>
+        <p class="lede">Each cell is dismissals per 100 balls for that batter against that bowler. Solid cells use the batter's own history. <span class="swatch"></span><b>Dashed cells are inferred by walking the Relate graph</b>, because the two have barely met: the score comes from batters who get out the same way.</p>
+        <div id="barStage" class="stage tall" aria-label="3D danger bars"></div>
+        <p class="hint">3D view: bar height is danger (exaggerated so differences show; the table has the exact numbers). Solid bars use his own history; <b>ghost bars with gold edges are inferred by the Relate graph</b>. Drag, zoom, hover. The table below has the exact numbers.</p>
+        <div class="tablewrap"><table id="heat"></table></div>
+        <div class="legend"><span>safer for batter</span><i></i><span>dangerous</span><span class="lg">league average <b id="leagueRate"></b></span></div>
+        <div class="cols2">
+          <div class="panel"><h3>Game plan</h3><ol id="gameplan" class="plan"></ol></div>
+          <div class="panel"><h3>Your attack, ranked</h3><ul id="attack" class="bars"></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-whisper" class="pane" hidden>
+      <div class="panel search">
+        <label for="batter">Batter</label>
+        <input id="batter" list="players" placeholder="Type a name, e.g. Kohli" autocomplete="off" disabled />
+        <datalist id="players"></datalist>
+        <button id="go" disabled>Whisper</button>
+        <p id="status" class="status"></p>
+      </div>
+      <section id="out" hidden>
+        <h2 id="title"></h2>
+        <div class="cols">
+          <ol id="cards" class="cards"></ol>
+          <div class="graphbox panel">
+            <div id="stage" class="stage" aria-label="3D evidence graph"></div>
+            <p class="hint"><span class="dot c"></span><b>Cyan</b>: the batter. <span class="dot g"></span><b>Gold</b>: similar batters (dismissed by the same bowlers). <span class="dot r"></span><b>Red balls</b>: candidate bowlers. Drag to rotate, scroll to zoom, hover for facts, click a red bowler to follow his path. The dashed cyan line is the batter's own record.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <details class="panel">
+      <summary>Cypher this page ran in Relate</summary>
+      <pre id="cypher"></pre>
+    </details>
+    <p class="caveat">Based on past IPL ball-by-ball data (<a href="https://cricsheet.org" target="_blank" rel="noopener">Cricsheet</a>, 1,243 matches). These are statistical hints, not predictions. Small samples are shrunk towards the league average; check the sample sizes.</p>
+  </main>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
